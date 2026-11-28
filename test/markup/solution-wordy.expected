@@ -1,0 +1,43 @@
+<span class="hljs-keyword">unit</span> <span class="hljs-keyword">module</span> <span class="hljs-title class_">Wordy</span>;
+
+<span class="hljs-keyword">grammar</span> <span class="hljs-title class_">Calculate</span> {
+    <span class="hljs-keyword">rule</span> <span class="hljs-title function_">TOP</span>     <span class="hljs-regexp">{ What is &lt;problem&gt; \? }</span>
+    <span class="hljs-keyword">rule</span> <span class="hljs-title function_">problem</span> <span class="hljs-regexp">{ &lt;num&gt; [ &lt;operator&gt; &lt;num&gt; ] * }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">num</span>    <span class="hljs-regexp">{ <span class="hljs-string">&#x27;-&#x27;</span>? &lt;[0..9]&gt;+ }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">operator</span> <span class="hljs-regexp">{
+        || plus
+        || minus
+        || [ multiplied || divided ] <span class="hljs-string">&#x27; by&#x27;</span>
+    }</span>
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Calculation</span> {
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">TOP</span> (<span class="hljs-variable">$/</span>) { <span class="hljs-built_in">make</span> <span class="hljs-variable">$&lt;problem&gt;</span>.made }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">num</span> (<span class="hljs-variable">$/</span>) { <span class="hljs-built_in">make</span> <span class="hljs-variable">$/</span>.Numeric }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">operator</span> (<span class="hljs-variable">$/</span>) {
+        <span class="hljs-keyword">given</span> <span class="hljs-variable">$/</span> {
+            <span class="hljs-keyword">when</span> <span class="hljs-string">&#x27;plus&#x27;</span>          { <span class="hljs-built_in">make</span> <span class="hljs-variable">&amp;infix:&lt;+&gt;</span> }
+            <span class="hljs-keyword">when</span> <span class="hljs-string">&#x27;minus&#x27;</span>         { <span class="hljs-built_in">make</span> <span class="hljs-variable">&amp;infix:&lt;-&gt;</span> }
+            <span class="hljs-keyword">when</span> <span class="hljs-string">&#x27;multiplied by&#x27;</span> { <span class="hljs-built_in">make</span> <span class="hljs-variable">&amp;infix:&lt;×&gt;</span> }
+            <span class="hljs-keyword">when</span> <span class="hljs-string">&#x27;divided by&#x27;</span>    { <span class="hljs-built_in">make</span> <span class="hljs-variable">&amp;infix:&lt;÷&gt;</span> }
+        }
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">problem</span> (<span class="hljs-variable">$/</span>) {
+        <span class="hljs-keyword">my</span> <span class="hljs-variable">@nums</span> = <span class="hljs-variable">$&lt;num&gt;</span>.map(*.made);
+        <span class="hljs-keyword">my</span> <span class="hljs-variable">$result</span> = <span class="hljs-variable">@nums</span>.shift;
+
+        <span class="hljs-keyword">for</span> <span class="hljs-variable">$&lt;operator&gt;</span>.map(*.made) -&gt; <span class="hljs-variable">&amp;op</span> {
+            <span class="hljs-variable">$result</span> = op <span class="hljs-variable">$result</span>, <span class="hljs-variable">@nums</span>.shift;
+        }
+
+        <span class="hljs-built_in">make</span> <span class="hljs-variable">$result</span>;
+    }
+}
+
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">answer</span> (<span class="hljs-variable">$question</span>) <span class="hljs-keyword">is export</span> {
+    Calculate.parse( <span class="hljs-variable">$question</span>, <span class="hljs-symbol">:actions</span>(Calculation.new) ).made
+      <span class="hljs-keyword">orelse</span> <span class="hljs-keyword">fail</span> <span class="hljs-string">&#x27;unable to parse problem&#x27;</span>;
+}

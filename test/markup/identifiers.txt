@@ -1,0 +1,12 @@
+sub grains-on-square ($n) { 2 ** ($n - 1) }
+my $current-node = $!head-node;
+my $n-1 = $n-1;
+isn't-it-clear($x);
+if-only($x) if $x;
+my-sub $value;
+is-deeply grains-on-square(2), 2, 'second square';
+done-testing;
+my %h = last => 1, sub => 2, Z => 3;
+my %zipped = <a b> Z=> <1 2>;
+@list.first(*.is-prime).say;
+1..10; 0..^$n; 1...Inf;

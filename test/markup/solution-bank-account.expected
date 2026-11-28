@@ -1,0 +1,54 @@
+<span class="hljs-keyword">my</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">X::BankAccount::Closed</span> <span class="hljs-keyword">is</span> <span class="hljs-type">Exception</span> {
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">message</span> {<span class="hljs-string">&#x27;account not open&#x27;</span>}
+}
+
+<span class="hljs-keyword">my</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">X::BankAccount::AlreadyOpen</span> <span class="hljs-keyword">is</span> <span class="hljs-type">Exception</span> {
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">message</span> {<span class="hljs-string">&#x27;account already open&#x27;</span>}
+}
+
+<span class="hljs-keyword">my</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">X::BankAccount::AmountNotPositive</span> <span class="hljs-keyword">is</span> <span class="hljs-type">Exception</span> {
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">message</span> {<span class="hljs-string">&#x27;amount must be greater than 0&#x27;</span>}
+}
+
+<span class="hljs-keyword">my</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">X::BankAccount::NoOverdraft</span> <span class="hljs-keyword">is</span> <span class="hljs-type">Exception</span> {
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">message</span> {<span class="hljs-string">&#x27;amount must be less than balance&#x27;</span>}
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BankAccount</span> {
+    <span class="hljs-keyword">has</span> <span class="hljs-type">atomicint</span> <span class="hljs-variable">$!balance</span>;
+    <span class="hljs-keyword">has</span> <span class="hljs-type">Bool:D</span>    <span class="hljs-variable">$!is-open</span> = <span class="hljs-literal">False</span>;
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">balance</span> {
+        <span class="hljs-type">X::BankAccount::Closed</span>.new.throw <span class="hljs-keyword">unless</span> <span class="hljs-variable">$!is-open</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$!balance</span>;
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">open</span> {
+        <span class="hljs-type">X::BankAccount::AlreadyOpen</span>.new.throw <span class="hljs-keyword">if</span> <span class="hljs-variable">$!is-open</span>;
+        <span class="hljs-variable">$!is-open</span>.=succ;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>;
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">close</span> {
+        <span class="hljs-variable language_">self</span>!change-balance(-<span class="hljs-variable">$.balance</span>);
+        <span class="hljs-variable">$!is-open</span>.=pred;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>;
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">withdraw</span> (<span class="hljs-type">Int:D</span> <span class="hljs-variable">$amount</span>) {
+        <span class="hljs-type">X::BankAccount::AmountNotPositive</span>.new.throw <span class="hljs-keyword">if</span> <span class="hljs-variable">$amount</span> &lt; <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>!change-balance(-<span class="hljs-variable">$amount</span>);
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">deposit</span> (<span class="hljs-type">Int:D</span> <span class="hljs-variable">$amount</span>) {
+        <span class="hljs-type">X::BankAccount::AmountNotPositive</span>.new.throw <span class="hljs-keyword">if</span> <span class="hljs-variable">$amount</span> &lt; <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>!change-balance(<span class="hljs-variable">$amount</span>);
+    }
+
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">!change-balance</span> (<span class="hljs-variable">$amount</span>) {
+        <span class="hljs-type">X::BankAccount::Closed</span>.new.throw <span class="hljs-keyword">unless</span> <span class="hljs-variable">$!is-open</span>;
+        <span class="hljs-type">X::BankAccount::NoOverdraft</span>.new.throw <span class="hljs-keyword">if</span> <span class="hljs-variable">$amount</span> &lt; <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-variable">$amount</span>.abs &gt; <span class="hljs-variable">$.balance</span>;
+        <span class="hljs-variable">$!balance</span> ⚛+= <span class="hljs-variable">$amount</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>;
+    }
+}

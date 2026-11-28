@@ -1,0 +1,19 @@
+<span class="hljs-keyword">grammar</span> <span class="hljs-title class_">Calculate</span> {
+    <span class="hljs-keyword">rule</span> <span class="hljs-title function_">TOP</span>       <span class="hljs-regexp">{ What is &lt;problem&gt; \? }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">num</span>      <span class="hljs-regexp">{ <span class="hljs-string">&#x27;-&#x27;</span>? &lt;[0..9]&gt;+ }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">other</span>    <span class="hljs-regexp">{ &lt;-[()\[\]{}]&gt; + }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">operator</span> <span class="hljs-regexp">{ <span class="hljs-string">&#x27;plus&#x27;</span> | <span class="hljs-string">&#x27;minus&#x27;</span> | [ <span class="hljs-string">&#x27;multiplied&#x27;</span> | <span class="hljs-string">&#x27;divided&#x27;</span> ] <span class="hljs-string">&#x27; by&#x27;</span> }</span>
+    <span class="hljs-keyword">regex</span> <span class="hljs-title function_">word</span>     <span class="hljs-regexp">{ &lt;alpha&gt;+ { <span class="hljs-built_in">make</span> ~<span class="hljs-variable">$/</span> } }</span>
+}
+
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$match</span> = Calculate.parse(<span class="hljs-variable">$input</span>, <span class="hljs-attr">actions</span> =&gt; Actions.new);
+<span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;yes&#x27;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">$text</span> ~~ <span class="hljs-regexp">/^ &lt;[A..Z]&gt; \d ** 2 $/</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$text</span>.comb(<span class="hljs-regexp">/&lt;:Letter&gt;/</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@parts</span> = <span class="hljs-variable">$line</span>.split(<span class="hljs-regexp">/\s* <span class="hljs-string">&#x27;,&#x27;</span> \s*/</span>);
+<span class="hljs-variable">$text</span> ~~ <span class="hljs-regexp">m:g/ (\w+) <span class="hljs-string">&#x27;=&#x27;</span> (\w+) /</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$rx</span> = <span class="hljs-regexp">rx{ &lt;ident&gt; <span class="hljs-string">&#x27;:&#x27;</span> \d+ }</span>;
+(<span class="hljs-keyword">my</span> <span class="hljs-variable">$copy</span> = <span class="hljs-variable">$text</span>) ~~ <span class="hljs-regexp">s/foo/</span><span class="hljs-string">bar/</span>;
+<span class="hljs-variable">$text</span> ~~ <span class="hljs-regexp">s:g/(\d+)/</span><span class="hljs-string"><span class="hljs-subst">{<span class="hljs-variable">$0</span> * <span class="hljs-number">2</span>}</span>/</span>;
+<span class="hljs-variable">$dna</span> ~~ <span class="hljs-regexp">tr/ACGT/</span><span class="hljs-string">UGCA/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$day</span> = <span class="hljs-regexp">S/day/</span><span class="hljs-string">/</span> <span class="hljs-keyword">given</span> <span class="hljs-variable">$name</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$total</span> / <span class="hljs-variable">$count</span> / <span class="hljs-number">2</span>;

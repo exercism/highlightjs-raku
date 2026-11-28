@@ -1,0 +1,13 @@
+my $scalar = 1;
+my @array = 1, 2, 3;
+my %hash = a => 1;
+my &code = &grains-on-square;
+has $!private;
+has @.public is rw;
+say $*OUT, %*ENV<HOME>, $?FILE, $=pod, $~MAIN;
+{ say $^a + $^b }
+sub f(:$named, *@rest, *%options) { }
+say $_, $/, $!, $0, $1, $<name>;
+say self.name;
+my $x = &infix:<+>;
+my $s = "Hello, $name! Email me@example.com, @array[0] and %hash{'a'} and &code()";

@@ -1,0 +1,22 @@
+<span class="hljs-keyword">unit</span> <span class="hljs-keyword">module</span> <span class="hljs-title class_">Say</span>;
+
+<span class="hljs-keyword">constant</span> <span class="hljs-variable">%single</span> = <span class="hljs-number">0</span> =&gt; <span class="hljs-literal">Empty</span>, ( <span class="hljs-number">1</span>.. <span class="hljs-number">9</span> <span class="hljs-keyword">Z</span>=&gt; <span class="hljs-string">&lt;one two three four five six seven eight nine&gt;</span> );
+<span class="hljs-keyword">constant</span> <span class="hljs-variable">%tenty</span>  =              <span class="hljs-number">10</span>..<span class="hljs-number">19</span> <span class="hljs-keyword">Z</span>=&gt; <span class="hljs-string">&lt;ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen&gt;</span>;
+<span class="hljs-keyword">constant</span> <span class="hljs-variable">%tens</span>   =     (<span class="hljs-number">20</span>, <span class="hljs-number">30</span> ... * ) <span class="hljs-keyword">Z</span>=&gt; <span class="hljs-string">&lt;twenty thirty forty fifty sixty seventy eighty ninety&gt;</span>;
+<span class="hljs-keyword">constant</span> <span class="hljs-variable">%one2ninety-nine</span> =
+  |<span class="hljs-variable">%single</span>.sort.skip,
+  |<span class="hljs-variable">%tenty</span>,
+  |(<span class="hljs-variable">%tens</span> <span class="hljs-keyword">X</span> <span class="hljs-variable">%single</span>).map: {.head.key + .tail.key =&gt; <span class="hljs-built_in">join</span> <span class="hljs-string">&#x27;-&#x27;</span>, .head.value, .tail.value};
+
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">hundreds</span> (                   <span class="hljs-number">0</span> ) { <span class="hljs-string">&#x27;&#x27;</span>                       }
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">hundreds</span> ( <span class="hljs-variable">$num</span> <span class="hljs-keyword">where</span>   <span class="hljs-number">1</span>.. <span class="hljs-number">99</span> ) { <span class="hljs-variable">%one2ninety-nine</span>{ <span class="hljs-variable">$num</span> } }
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">hundreds</span> ( <span class="hljs-variable">$num</span> <span class="hljs-keyword">where</span> <span class="hljs-number">100</span>..<span class="hljs-number">999</span> ) {
+  <span class="hljs-variable">%one2ninety-nine</span>{ <span class="hljs-variable">$num</span>.comb.head } ~ <span class="hljs-string">&#x27; hundred &#x27;</span> ~ hundreds <span class="hljs-variable">$num</span>.substr(<span class="hljs-number">1</span>).Int
+}
+
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">utter</span> (                   <span class="hljs-number">0</span> ) <span class="hljs-keyword">is export</span> { <span class="hljs-string">&#x27;zero&#x27;</span> }
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">utter</span> ( <span class="hljs-variable">$num</span> <span class="hljs-keyword">where</span> <span class="hljs-number">1</span>..^<span class="hljs-number">1e12</span> ) {
+  <span class="hljs-built_in">trim</span> <span class="hljs-built_in">join</span> <span class="hljs-string">&#x27; &#x27;</span>, <span class="hljs-built_in">reverse</span> <span class="hljs-keyword">gather</span>
+    .take <span class="hljs-keyword">if</span> .head
+  <span class="hljs-keyword">for</span> <span class="hljs-variable">$num</span>.flip.comb(<span class="hljs-number">3</span>).map( { hundreds .flip.Int } ) <span class="hljs-keyword">Z</span> <span class="hljs-string">&lt;&lt; &#x27;&#x27; thousand million billion &gt;&gt;</span>;
+}

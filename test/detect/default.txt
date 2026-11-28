@@ -1,0 +1,35 @@
+unit module Grains;
+
+class Point::ThreeD is Point does Printable {
+    has Int $.x = 0;
+    method distance (Point:D $other --> Num:D) { ... }
+    method !private-helper { }
+    method ^meta-method { }
+    submethod BUILD (:$!x) { }
+}
+
+role Printable { }
+enum Colour <Red Green Blue>;
+subset Even of Int where * %% 2;
+
+proto fib (UInt $n) is export {*}
+multi fib (0) { 0 }
+multi fib (1) { 1 }
+multi fib ($n where * > 1) { fib($n - 1) + fib($n - 2) }
+multi sub greet (Str:D $name) { say "Hello, $name" }
+multi method area (::?CLASS:D:) { $!w * $!h }
+
+sub infix:<⊕> ($a, $b) { $a + $b }
+sub prefix:<√> (Numeric $x) { $x.sqrt }
+
+given $value {
+    when Int:D { say 'an integer' }
+    when Str:U { say 'a Str type object' }
+    when /^\d+$/ { say 'digits' }
+    default { proceed }
+}
+
+for @items -> $item { next unless $item; LAST { say 'done' } }
+my $result = do with $x { $_ * 2 } orwith $y { $_ } else { 0 };
+die X::AdHoc.new(payload => 'oops') unless $ok;
+CATCH { default { .note } }

@@ -1,0 +1,8 @@
+0 42 1_000_000 -17
+3.14 1e10 2.5e-3 6.02E23
+0x1F 0xdead_beef 0o777 0b1010 0d99
+:16<FF> :2<1010>
+3i 1+2i
+Inf NaN ∞
+True False Nil Empty
+int8 Int:D uint64

@@ -1,0 +1,29 @@
+# A line comment
+my $x = 1; # A comment after code
+#`( An embedded comment
+    over two lines (with brackets) )
+say #`[ inline ] 42;
+#`{{ A comment with } inside }}
+#| A declarator comment before a sub
+sub documented { } #= and one after it
+#|(
+    A declarator block
+)
+sub other { }
+
+=begin pod
+=head1 NAME
+
+Some documentation with = signs.
+=end pod
+
+=head1 A paragraph block
+that ends at the blank line
+
+say 'code again';
+
+=for comment
+Another paragraph block
+
+=finish
+Everything after this is documentation.

@@ -1,0 +1,12 @@
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">grains-on-square</span> (<span class="hljs-variable">$n</span>) { <span class="hljs-number">2</span> ** (<span class="hljs-variable">$n</span> - <span class="hljs-number">1</span>) }
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$current-node</span> = <span class="hljs-variable">$!head-node</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$n</span>-<span class="hljs-number">1</span> = <span class="hljs-variable">$n</span>-<span class="hljs-number">1</span>;
+isn&#x27;t-it-clear(<span class="hljs-variable">$x</span>);
+if-only(<span class="hljs-variable">$x</span>) <span class="hljs-keyword">if</span> <span class="hljs-variable">$x</span>;
+my-sub <span class="hljs-variable">$value</span>;
+<span class="hljs-built_in">is-deeply</span> grains-on-square(<span class="hljs-number">2</span>), <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;second square&#x27;</span>;
+<span class="hljs-built_in">done-testing</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">%h</span> = <span class="hljs-attr">last</span> =&gt; <span class="hljs-number">1</span>, <span class="hljs-attr">sub</span> =&gt; <span class="hljs-number">2</span>, <span class="hljs-attr">Z</span> =&gt; <span class="hljs-number">3</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">%zipped</span> = <span class="hljs-string">&lt;a b&gt;</span> <span class="hljs-keyword">Z</span>=&gt; <span class="hljs-string">&lt;1 2&gt;</span>;
+<span class="hljs-variable">@list</span>.first(*.is-prime).say;
+<span class="hljs-number">1</span>..<span class="hljs-number">10</span>; <span class="hljs-number">0</span>..^<span class="hljs-variable">$n</span>; <span class="hljs-number">1</span>...<span class="hljs-literal">Inf</span>;

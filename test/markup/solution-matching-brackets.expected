@@ -1,0 +1,13 @@
+<span class="hljs-keyword">unit</span> <span class="hljs-keyword">module</span> <span class="hljs-title class_">MatchingBrackets</span>;
+
+<span class="hljs-keyword">grammar</span> <span class="hljs-title class_">Balanced</span> {
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">TOP</span>         <span class="hljs-regexp">{ &lt;balanced&gt; * }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">balanced</span>    <span class="hljs-regexp">{ &lt;parentheses&gt; | &lt;brackets&gt; | &lt;braces&gt; | &lt;other&gt; }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">parentheses</span> <span class="hljs-regexp">{ <span class="hljs-string">&#x27;(&#x27;</span> ~ <span class="hljs-string">&#x27;)&#x27;</span> &lt;balanced&gt; * }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">brackets</span>    <span class="hljs-regexp">{ <span class="hljs-string">&#x27;[&#x27;</span> ~ <span class="hljs-string">&#x27;]&#x27;</span> &lt;balanced&gt; * }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">braces</span>      <span class="hljs-regexp">{ <span class="hljs-string">&#x27;{&#x27;</span> ~ <span class="hljs-string">&#x27;}&#x27;</span> &lt;balanced&gt; * }</span>
+    <span class="hljs-keyword">token</span> <span class="hljs-title function_">other</span>       <span class="hljs-regexp">{ &lt;-[()\[\]{}]&gt;        + }</span>
+}
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">has-matching-brackets</span> (<span class="hljs-variable">$string</span>) <span class="hljs-keyword">is export</span> {
+  Balanced.parse(<span class="hljs-variable">$string</span>).so
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@exercism/highlightjs-raku",
+  "version": "0.0.1",
+  "description": "Raku language support for Highlight.js",
+  "author": "Exercism",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exercism/highlightjs-raku.git"
+  },
+  "keywords": ["raku", "highlight.js", "highlightjs", "syntax"],
+  "scripts": {
+    "prepare": "bun build --minify src/raku.ts --outdir src",
+    "test": "bun test",
+    "render": "bun bin/render-solutions",
+    "dev": "vite"
+  },
+  "type": "module",
+  "module": "src/raku.ts",
+  "main": "src/raku.js",
+  "types": "src/raku.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/highlight.js": "^10.1.0",
+    "highlight.js": "^11.10.0",
+    "vite": "^5.4.11"
+  },
+  "peerDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

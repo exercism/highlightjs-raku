@@ -1,0 +1,25 @@
+<span class="hljs-keyword">unit</span> <span class="hljs-keyword">module</span> <span class="hljs-title class_">BeerSong</span>;
+
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">sing</span> (:<span class="hljs-variable">$bottles</span>, :<span class="hljs-variable">$verses</span>) <span class="hljs-keyword">is export</span> {
+  <span class="hljs-keyword">my</span> <span class="hljs-variable">$remaining-bottles</span> = <span class="hljs-variable">$bottles</span>;
+  <span class="hljs-keyword">my</span> <span class="hljs-variable">@verses</span>;
+  <span class="hljs-keyword">for</span> <span class="hljs-number">1</span>..<span class="hljs-variable">$verses</span> {
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">$remaining-bottles</span> {
+      <span class="hljs-keyword">my</span> <span class="hljs-variable">$s</span> = <span class="hljs-variable">$remaining-bottles</span> &gt; <span class="hljs-number">1</span> ?? <span class="hljs-string">&#x27;s&#x27;</span> !! <span class="hljs-string">&#x27;&#x27;</span>;
+      <span class="hljs-keyword">my</span> <span class="hljs-variable">$one</span> = <span class="hljs-variable">$remaining-bottles</span> == <span class="hljs-number">1</span> ?? <span class="hljs-string">&#x27;it&#x27;</span> !! <span class="hljs-string">&#x27;one&#x27;</span>;
+      <span class="hljs-keyword">my</span> <span class="hljs-variable">$str</span> = (<span class="hljs-string">qq:to/VERSE/</span>).trim ~ <span class="hljs-string">&#x27; &#x27;</span>;<span class="hljs-string">
+      <span class="hljs-variable">$remaining-bottles</span> bottle<span class="hljs-variable">$s</span> of beer on the wall, <span class="hljs-variable">$remaining-bottles</span> bottle<span class="hljs-variable">$s</span> of beer.
+      Take <span class="hljs-variable">$one</span> down and pass it around,
+      VERSE</span>
+      <span class="hljs-variable">@verses</span>.push( <span class="hljs-variable">$str</span> ~ (--<span class="hljs-variable">$remaining-bottles</span> || <span class="hljs-string">&#x27;no more&#x27;</span>) ~ <span class="hljs-string">&#x27; bottle&#x27;</span> ~ (<span class="hljs-variable">$remaining-bottles</span> == <span class="hljs-number">1</span> ?? <span class="hljs-string">&#x27;&#x27;</span> !! <span class="hljs-string">&#x27;s&#x27;</span>) ~ <span class="hljs-string">&#x27; of beer on the wall.&#x27;</span>);
+    }
+    <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">my</span> <span class="hljs-variable">$str</span> = (<span class="hljs-string">q:to/VERSE/</span>).trim;<span class="hljs-string">
+      No more bottles of beer on the wall, no more bottles of beer.
+      Go to the store and buy some more, 99 bottles of beer on the wall.
+      VERSE</span>
+      <span class="hljs-variable">@verses</span>.push(<span class="hljs-variable">$str</span>);
+    }
+  }
+  <span class="hljs-keyword">return</span> <span class="hljs-variable">@verses</span>.join(<span class="hljs-string">&quot;<span class="hljs-char escape_">\n</span><span class="hljs-char escape_">\n</span>&quot;</span>);
+}

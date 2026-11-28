@@ -1,0 +1,8 @@
+<span class="hljs-number">0</span> <span class="hljs-number">42</span> <span class="hljs-number">1_000_000</span> -<span class="hljs-number">17</span>
+<span class="hljs-number">3.14</span> <span class="hljs-number">1e10</span> <span class="hljs-number">2.5e-3</span> <span class="hljs-number">6.02E23</span>
+<span class="hljs-number">0x1F</span> <span class="hljs-number">0xdead_beef</span> <span class="hljs-number">0o777</span> <span class="hljs-number">0b1010</span> <span class="hljs-number">0d99</span>
+<span class="hljs-number">:16&lt;FF&gt;</span> <span class="hljs-number">:2&lt;1010&gt;</span>
+<span class="hljs-number">3i</span> <span class="hljs-number">1</span>+<span class="hljs-number">2i</span>
+<span class="hljs-literal">Inf</span> <span class="hljs-literal">NaN</span> <span class="hljs-number">∞</span>
+<span class="hljs-literal">True</span> <span class="hljs-literal">False</span> <span class="hljs-literal">Nil</span> <span class="hljs-literal">Empty</span>
+<span class="hljs-type">int8</span> <span class="hljs-type">Int:D</span> <span class="hljs-type">uint64</span>

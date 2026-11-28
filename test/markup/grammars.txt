@@ -1,0 +1,19 @@
+grammar Calculate {
+    rule TOP       { What is <problem> \? }
+    token num      { '-'? <[0..9]>+ }
+    token other    { <-[()\[\]{}]> + }
+    token operator { 'plus' | 'minus' | [ 'multiplied' | 'divided' ] ' by' }
+    regex word     { <alpha>+ { make ~$/ } }
+}
+
+my $match = Calculate.parse($input, actions => Actions.new);
+say 'yes' if $text ~~ /^ <[A..Z]> \d ** 2 $/;
+say $text.comb(/<:Letter>/);
+my @parts = $line.split(/\s* ',' \s*/);
+$text ~~ m:g/ (\w+) '=' (\w+) /;
+my $rx = rx{ <ident> ':' \d+ };
+(my $copy = $text) ~~ s/foo/bar/;
+$text ~~ s:g/(\d+)/{$0 * 2}/;
+$dna ~~ tr/ACGT/UGCA/;
+my $day = S/day// given $name;
+say $total / $count / 2;

@@ -1,0 +1,13 @@
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$scalar</span> = <span class="hljs-number">1</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@array</span> = <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">%hash</span> = <span class="hljs-attr">a</span> =&gt; <span class="hljs-number">1</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">&amp;code</span> = <span class="hljs-variable">&amp;grains-on-square</span>;
+<span class="hljs-keyword">has</span> <span class="hljs-variable">$!private</span>;
+<span class="hljs-keyword">has</span> <span class="hljs-variable">@.public</span> <span class="hljs-keyword">is rw</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$*OUT</span>, <span class="hljs-variable">%*ENV</span><span class="hljs-string">&lt;HOME&gt;</span>, <span class="hljs-variable">$?FILE</span>, <span class="hljs-variable">$=pod</span>, <span class="hljs-variable">$~MAIN</span>;
+{ <span class="hljs-built_in">say</span> <span class="hljs-variable">$^a</span> + <span class="hljs-variable">$^b</span> }
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">f</span>(:<span class="hljs-variable">$named</span>, *<span class="hljs-variable">@rest</span>, *<span class="hljs-variable">%options</span>) { }
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$_</span>, <span class="hljs-variable">$/</span>, <span class="hljs-variable">$!</span>, <span class="hljs-variable">$0</span>, <span class="hljs-variable">$1</span>, <span class="hljs-variable">$&lt;name&gt;</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable language_">self</span>.name;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$x</span> = <span class="hljs-variable">&amp;infix:&lt;+&gt;</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$s</span> = <span class="hljs-string">&quot;Hello, <span class="hljs-variable">$name</span>! Email me@example.com, <span class="hljs-variable">@array</span>[0] and <span class="hljs-variable">%hash</span><span class="hljs-subst">{<span class="hljs-string">&#x27;a&#x27;</span>}</span> and <span class="hljs-variable">&amp;code</span>()&quot;</span>;

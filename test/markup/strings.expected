@@ -1,0 +1,23 @@
+<span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;single $quoted \&#x27; string&#x27;</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">&quot;double <span class="hljs-subst">{<span class="hljs-number">1</span> + <span class="hljs-number">2</span>}</span> quoted<span class="hljs-char escape_">\t</span><span class="hljs-variable">$string</span><span class="hljs-char escape_">\n</span>&quot;</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">｢literal $string｣</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">“curly <span class="hljs-variable">$quotes</span>”</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">q{braces {nested} here}</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">qq[interpolated <span class="hljs-variable">$x</span>]</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">Q|raw \n|</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">qw&lt;a b c&gt;</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@words</span> = <span class="hljs-string">&lt;one two three&gt;</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">%h</span>; <span class="hljs-built_in">say</span> <span class="hljs-variable">%h</span><span class="hljs-string">&lt;key&gt;</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">«a <span class="hljs-variable">$b</span> c»</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-string">&lt;&lt; a <span class="hljs-variable">$b</span> c &gt;&gt;</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">@a</span> »+« <span class="hljs-variable">@b</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$a</span> &lt; <span class="hljs-variable">$b</span> <span class="hljs-keyword">and</span> <span class="hljs-variable">$c</span> &gt; <span class="hljs-variable">$d</span>;
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$a</span> &lt;= <span class="hljs-variable">$b</span>;
+<span class="hljs-keyword">for</span> <span class="hljs-number">1</span>..<span class="hljs-number">10</span> &lt;-&gt; <span class="hljs-variable">$x</span> { }
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$text</span> = <span class="hljs-string">q:to/END/</span>;<span class="hljs-string">
+    Hello, $name.
+    END</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$song</span> = <span class="hljs-string">qq:to/VERSE/</span>.trim;<span class="hljs-string">
+    Hello, <span class="hljs-variable">$name</span>.
+    VERSE</span>
+<span class="hljs-built_in">say</span> <span class="hljs-variable">$text</span>;

@@ -1,0 +1,35 @@
+<span class="hljs-keyword">unit</span> <span class="hljs-keyword">module</span> <span class="hljs-title class_">Grains</span>;
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Point::ThreeD</span> <span class="hljs-keyword">is</span> Point <span class="hljs-keyword">does</span> Printable {
+    <span class="hljs-keyword">has</span> <span class="hljs-type">Int</span> <span class="hljs-variable">$.x</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">distance</span> (<span class="hljs-type">Point:D</span> <span class="hljs-variable">$other</span> --&gt; <span class="hljs-type">Num:D</span>) { ... }
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">!private-helper</span> { }
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">^meta-method</span> { }
+    <span class="hljs-keyword">submethod</span> <span class="hljs-title function_">BUILD</span> (:<span class="hljs-variable">$!x</span>) { }
+}
+
+<span class="hljs-keyword">role</span> <span class="hljs-title class_">Printable</span> { }
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Colour</span> <span class="hljs-string">&lt;Red Green Blue&gt;</span>;
+<span class="hljs-keyword">subset</span> <span class="hljs-title class_">Even</span> <span class="hljs-keyword">of</span> <span class="hljs-type">Int</span> <span class="hljs-keyword">where</span> * %% <span class="hljs-number">2</span>;
+
+<span class="hljs-keyword">proto</span> <span class="hljs-title function_">fib</span> (<span class="hljs-type">UInt</span> <span class="hljs-variable">$n</span>) <span class="hljs-keyword">is export</span> {*}
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">fib</span> (<span class="hljs-number">0</span>) { <span class="hljs-number">0</span> }
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">fib</span> (<span class="hljs-number">1</span>) { <span class="hljs-number">1</span> }
+<span class="hljs-keyword">multi</span> <span class="hljs-title function_">fib</span> (<span class="hljs-variable">$n</span> <span class="hljs-keyword">where</span> * &gt; <span class="hljs-number">1</span>) { fib(<span class="hljs-variable">$n</span> - <span class="hljs-number">1</span>) + fib(<span class="hljs-variable">$n</span> - <span class="hljs-number">2</span>) }
+<span class="hljs-keyword">multi</span> <span class="hljs-keyword">sub</span> <span class="hljs-title function_">greet</span> (<span class="hljs-type">Str:D</span> <span class="hljs-variable">$name</span>) { <span class="hljs-built_in">say</span> <span class="hljs-string">&quot;Hello, <span class="hljs-variable">$name</span>&quot;</span> }
+<span class="hljs-keyword">multi</span> <span class="hljs-keyword">method</span> <span class="hljs-title function_">area</span> (<span class="hljs-type">::?CLASS:D</span>:) { <span class="hljs-variable">$!w</span> * <span class="hljs-variable">$!h</span> }
+
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">infix:&lt;⊕&gt;</span> (<span class="hljs-variable">$a</span>, <span class="hljs-variable">$b</span>) { <span class="hljs-variable">$a</span> + <span class="hljs-variable">$b</span> }
+<span class="hljs-keyword">sub</span> <span class="hljs-title function_">prefix:&lt;√&gt;</span> (<span class="hljs-type">Numeric</span> <span class="hljs-variable">$x</span>) { <span class="hljs-variable">$x</span>.sqrt }
+
+<span class="hljs-keyword">given</span> <span class="hljs-variable">$value</span> {
+    <span class="hljs-keyword">when</span> <span class="hljs-type">Int:D</span> { <span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;an integer&#x27;</span> }
+    <span class="hljs-keyword">when</span> <span class="hljs-type">Str:U</span> { <span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;a Str type object&#x27;</span> }
+    <span class="hljs-keyword">when</span> <span class="hljs-regexp">/^\d+$/</span> { <span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;digits&#x27;</span> }
+    <span class="hljs-keyword">default</span> { <span class="hljs-keyword">proceed</span> }
+}
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">@items</span> -&gt; <span class="hljs-variable">$item</span> { <span class="hljs-keyword">next</span> <span class="hljs-keyword">unless</span> <span class="hljs-variable">$item</span>; <span class="hljs-keyword">LAST</span> { <span class="hljs-built_in">say</span> <span class="hljs-string">&#x27;done&#x27;</span> } }
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$result</span> = <span class="hljs-keyword">do</span> <span class="hljs-keyword">with</span> <span class="hljs-variable">$x</span> { <span class="hljs-variable">$_</span> * <span class="hljs-number">2</span> } <span class="hljs-keyword">orwith</span> <span class="hljs-variable">$y</span> { <span class="hljs-variable">$_</span> } <span class="hljs-keyword">else</span> { <span class="hljs-number">0</span> };
+<span class="hljs-keyword">die</span> <span class="hljs-type">X::AdHoc</span>.new(<span class="hljs-attr">payload</span> =&gt; <span class="hljs-string">&#x27;oops&#x27;</span>) <span class="hljs-keyword">unless</span> <span class="hljs-variable">$ok</span>;
+<span class="hljs-keyword">CATCH</span> { <span class="hljs-keyword">default</span> { .note } }

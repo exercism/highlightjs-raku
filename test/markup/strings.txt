@@ -1,0 +1,23 @@
+say 'single $quoted \' string';
+say "double {1 + 2} quoted\t$string\n";
+say ｢literal $string｣;
+say “curly $quotes”;
+say q{braces {nested} here};
+say qq[interpolated $x];
+say Q|raw \n|;
+say qw<a b c>;
+my @words = <one two three>;
+my %h; say %h<key>;
+say «a $b c»;
+say << a $b c >>;
+say @a »+« @b;
+say $a < $b and $c > $d;
+say $a <= $b;
+for 1..10 <-> $x { }
+my $text = q:to/END/;
+    Hello, $name.
+    END
+my $song = qq:to/VERSE/.trim;
+    Hello, $name.
+    VERSE
+say $text;
