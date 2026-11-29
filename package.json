@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-raku",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Raku language support for Highlight.js",
   "author": "Exercism",
   "license": "MIT",
@@ -8,7 +8,12 @@
     "type": "git",
     "url": "git+https://github.com/exercism/highlightjs-raku.git"
   },
-  "keywords": ["raku", "highlight.js", "highlightjs", "syntax"],
+  "keywords": [
+    "raku",
+    "highlight.js",
+    "highlightjs",
+    "syntax"
+  ],
   "scripts": {
     "prepare": "bun build --minify src/raku.ts --outdir src",
     "test": "bun test",
